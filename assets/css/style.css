@@ -1,0 +1,39 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f9f6;
+    color: #1f2d27;
+}
+
+.navbar {
+    background-color: #2e7d5b;
+    padding: 1rem 2rem;
+}
+.navbar .logo {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+.place-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.place-card {
+    background: #ffffff;
+    border: 1px solid #dce8e2;
+    border-radius: 8px;
+    padding: 1rem;
+}
+.place-card .category {
+    color: #2e7d5b;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+.no-results { color: #777; font-style: italic; }
