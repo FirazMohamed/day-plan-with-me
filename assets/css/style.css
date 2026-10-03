@@ -37,3 +37,16 @@ body {
     font-weight: bold;
 }
 .no-results { color: #777; font-style: italic; }
+
+.filter-bar {
+    background: #ffffff;
+    border: 1px solid #dce8e2;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+}
+.filter-checkbox {
+    margin-right: 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
