@@ -2,27 +2,60 @@ document.addEventListener('DOMContentLoaded', function () {
     const checkboxes = document.querySelectorAll('.category-filter');
     const placeList = document.getElementById('placeList');
     const resultCount = document.getElementById('resultCount');
+    const listViewBtn = document.getElementById('listViewBtn');
+    const mapViewBtn = document.getElementById('mapViewBtn');
+    const placeListDiv = document.getElementById('placeList');
+    const mapViewDiv = document.getElementById('mapView');
+
+    let map = null;
+    let markersLayer = null;
+    let currentPlaces = [];
 
     checkboxes.forEach(function (checkbox) {
-        checkbox.addEventListener('change', updatePlaceList);
+        checkbox.addEventListener('change', updatePlaces);
     });
 
-    function updatePlaceList() {
+    listViewBtn.addEventListener('click', function () {
+        placeListDiv.style.display = 'grid';
+        mapViewDiv.style.display = 'none';
+        listViewBtn.classList.add('active');
+        mapViewBtn.classList.remove('active');
+    });
+
+    mapViewBtn.addEventListener('click', function () {
+        placeListDiv.style.display = 'none';
+        mapViewDiv.style.display = 'block';
+        mapViewBtn.classList.add('active');
+        listViewBtn.classList.remove('active');
+
+        if (map === null) {
+            initMap();
+        }
+
+        map.invalidateSize();
+        renderMarkers(currentPlaces);
+    });
+
+    function updatePlaces() {
         const selected = [];
         checkboxes.forEach(function (checkbox) {
-            if (checkbox.checked) {
-                selected.push(checkbox.value);
-            }
+            if (checkbox.checked) selected.push(checkbox.value);
         });
 
         const query = selected.length > 0 ? '?categories=' + selected.join(',') : '';
 
         fetch('get_places.php' + query)
             .then(function (response) { return response.json(); })
-            .then(function (places) { renderPlaces(places); });
+            .then(function (places) {
+                currentPlaces = places;
+                renderList(places);
+                if (map !== null) {
+                    renderMarkers(places);
+                }
+            });
     }
 
-    function renderPlaces(places) {
+    function renderList(places) {
         resultCount.textContent = places.length + ' places found';
 
         if (places.length === 0) {
@@ -39,6 +72,32 @@ document.addEventListener('DOMContentLoaded', function () {
             html += '</div>';
         });
         placeList.innerHTML = html;
+    }
+
+    function initMap() {
+        map = L.map('map').setView([7.2202, 79.8522], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        markersLayer = L.layerGroup().addTo(map);
+    }
+
+    function renderMarkers(places) {
+        markersLayer.clearLayers();
+
+        places.forEach(function (place) {
+            const marker = L.marker([place.latitude, place.longitude]);
+
+            const popupHtml =
+                '<strong>' + escapeHtml(place.name) + '</strong><br>' +
+                escapeHtml(place.category_name) + '<br>' +
+                escapeHtml(place.distance_km) + ' km away';
+
+            marker.bindPopup(popupHtml);
+            markersLayer.addLayer(marker);
+        });
     }
 
     function escapeHtml(text) {

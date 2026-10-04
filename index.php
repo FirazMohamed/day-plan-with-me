@@ -25,6 +25,11 @@ require 'includes/header.php';
         <?php endforeach; ?>
     </div>
 
+    <div class="view-toggle">
+        <button id="listViewBtn" class="toggle-btn active">List View</button>
+        <button id="mapViewBtn" class="toggle-btn">Map View</button>
+    </div>
+
     <p class="result-count" id="resultCount"><?php echo count($places); ?> places found</p>
 
     <div class="place-list" id="placeList">
@@ -40,6 +45,11 @@ require 'includes/header.php';
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
+
+    <div id="mapView" style="display:none;">
+        <div id="map"></div>
+    </div>
+
 </main>
 
 <script src="assets/js/main.js"></script>
