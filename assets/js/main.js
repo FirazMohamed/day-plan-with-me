@@ -65,11 +65,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let html = '';
         places.forEach(function (place) {
-            html += '<div class="place-card">';
+            html += '<a href="place.php?id=' + place.place_id + '" class="place-card-link"><div class="place-card">';
             html += '<h3>' + escapeHtml(place.name) + '</h3>';
             html += '<p class="category">' + escapeHtml(place.category_name) + '</p>';
             html += '<p class="distance">' + escapeHtml(place.distance_km) + ' km away</p>';
-            html += '</div>';
+            html += '</div></a>';
         });
         placeList.innerHTML = html;
     }

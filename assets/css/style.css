@@ -69,3 +69,26 @@ body {
     width: 100%;
     border-radius: 8px;
 }
+
+.back-link { display: inline-block; margin-bottom: 1rem; color: #2e7d5b; text-decoration: none; }
+.category-badge {
+    display: inline-block;
+    background: #e3f0ea;
+    color: #2e7d5b;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+.place-card-link { text-decoration: none; color: inherit; }
+.plan-btn {
+    margin-top: 1.5rem;
+    background: #2e7d5b;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.plan-btn.added { background: #1f5a40; }

@@ -37,11 +37,13 @@ require 'includes/header.php';
             <p class="no-results">No places found.</p>
         <?php else: ?>
             <?php foreach ($places as $place): ?>
-                <div class="place-card">
-                    <h3><?php echo htmlspecialchars($place['name']); ?></h3>
-                    <p class="category"><?php echo htmlspecialchars($place['category_name']); ?></p>
-                    <p class="distance"><?php echo htmlspecialchars($place['distance_km']); ?> km away</p>
-                </div>
+                <a href="place.php?id=<?php echo $place['place_id']; ?>" class="place-card-link">
+                    <div class="place-card">
+                        <h3><?php echo htmlspecialchars($place['name']); ?></h3>
+                        <p class="category"><?php echo htmlspecialchars($place['category_name']); ?></p>
+                        <p class="distance"><?php echo htmlspecialchars($place['distance_km']); ?> km away</p>
+                    </div>
+                </a>
             <?php endforeach; ?>
         <?php endif; ?>
     </div>

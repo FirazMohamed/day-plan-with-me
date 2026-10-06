@@ -18,6 +18,9 @@ CREATE TABLE place (
     FOREIGN KEY (category_id) REFERENCES category(category_id)
 );
 
+-- add travel_tips column to place table 
+ALTER TABLE place ADD COLUMN travel_tips VARCHAR(255) NULL AFTER opening_hours;
+
 CREATE TABLE administrator (
     admin_id       INT AUTO_INCREMENT PRIMARY KEY,
     username       VARCHAR(50) NOT NULL UNIQUE,
@@ -52,3 +55,8 @@ INSERT INTO place (category_id, name, latitude, longitude, distance_km, descript
 (3, 'Negombo Dutch Fort', 7.2086, 79.8317, 2.6,
  "The remains of a small seventeenth-century Dutch fort near the lagoon, reflecting the town's colonial history.",
  'Open 24 hours', '2026-08-01', 'active');
+ 
+-- seed travel tips for the 3 starter places
+UPDATE place SET travel_tips = 'Arrive early to get a good spot by the shore.' WHERE place_id = 1;
+UPDATE place SET travel_tips = 'Dress modestly, as this is an active place of worship.' WHERE place_id = 2;
+UPDATE place SET travel_tips = 'Best visited at sunset for photos of the ramparts.' WHERE place_id = 3;

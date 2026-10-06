@@ -39,4 +39,16 @@ class PlaceRepository {
         $stmt->execute($categoryIds);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getById(int $placeId): ?array {
+        $sql = "SELECT p.place_id, p.name, p.latitude, p.longitude, p.distance_km,
+                   p.description, p.opening_hours, p.travel_tips, c.category_name
+            FROM place p
+            JOIN category c ON p.category_id = c.category_id
+            WHERE p.place_id = ? AND p.status = 'active'";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$placeId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row === false ? null : $row;
+    }
 }
