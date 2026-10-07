@@ -51,4 +51,16 @@ class PlaceRepository {
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row === false ? null : $row;
     }
+
+    public function search(string $term): array {
+        $sql = "SELECT p.place_id, p.name, c.category_name
+                FROM place p
+                JOIN category c ON p.category_id = c.category_id
+                WHERE p.status = 'active' AND p.name LIKE ?
+                ORDER BY p.name ASC
+                LIMIT 10";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['%' . $term . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

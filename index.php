@@ -12,8 +12,38 @@ $categories = $categoryRepo->getAll();
 require 'includes/header.php';
 ?>
 
+<div id="wizardOverlay" class="wizard-overlay" style="display:none;">
+    <div class="wizard-box">
+        <div id="wizardStep1" class="wizard-step">
+            <h2>Welcome to Day Plan With Me</h2>
+            <p>Let's find places around Negombo that match what you enjoy.</p>
+            <button id="wizardStartBtn" class="wizard-btn">Get Started</button>
+            <a href="#" id="wizardSkip1" class="wizard-skip">Skip</a>
+        </div>
+
+        <div id="wizardStep2" class="wizard-step" style="display:none;">
+            <h2>What are you interested in?</h2>
+            <div class="wizard-categories">
+                <?php foreach ($categories as $cat): ?>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" class="wizard-category" value="<?php echo $cat['category_id']; ?>">
+                        <?php echo htmlspecialchars($cat['category_name']); ?>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+            <button id="wizardShowBtn" class="wizard-btn">Show My Places</button>
+            <a href="#" id="wizardSkip2" class="wizard-skip">Skip</a>
+        </div>
+    </div>
+</div>
+
 <main class="container">
     <h1>Discover Negombo in a Day</h1>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search places by name..." autocomplete="off">
+        <div id="searchResults" class="search-results"></div>
+    </div>
 
     <div class="filter-bar">
         <strong>Filter by category:</strong>
@@ -55,4 +85,7 @@ require 'includes/header.php';
 </main>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/wizard.js"></script>
+<script src="assets/js/search.js"></script>
+
 <?php require 'includes/footer.php'; ?>
