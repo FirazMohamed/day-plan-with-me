@@ -34,13 +34,12 @@ require 'includes/header.php';
         <p><strong>Travel tips:</strong><br><?php echo nl2br(htmlspecialchars($place['travel_tips'])); ?></p>
     <?php endif; ?>
 
-    <button id="planBtn"
-            class="plan-btn <?php echo $isAdded ? 'added' : ''; ?>"
-            data-place-id="<?php echo $placeId; ?>"
-            data-added="<?php echo $isAdded ? '1' : '0'; ?>">
-        <?php echo $isAdded ? 'Added to My Day Plan' : 'Add to My Day Plan'; ?>
-    </button>
+    <label class="plan-checkbox">
+        <input type="checkbox" class="itinerary-checkbox"
+               data-place-id="<?php echo $placeId; ?>"
+               <?php echo $isAdded ? 'checked' : ''; ?>>
+        Add to My Day Plan
+    </label>
 </main>
 
-<script src="assets/js/place-detail.js"></script>
 <?php require 'includes/footer.php'; ?>

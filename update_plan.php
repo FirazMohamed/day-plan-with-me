@@ -12,11 +12,14 @@ $itineraryManager = new ItineraryManager($pdo);
 $sessionId = session_id();
 
 if ($placeId > 0 && $action === 'add') {
-    $itineraryManager->addPlace($sessionId, $placeId);
-    echo json_encode(['success' => true]);
+    if ($itineraryManager->addPlace($sessionId, $placeId)) {
+        echo json_encode(['success' => true, 'count' => $itineraryManager->countItems($sessionId)]);
+    } else {
+        echo json_encode(['success' => false, 'reason' => 'limit_reached']);
+    }
 } elseif ($placeId > 0 && $action === 'remove') {
     $itineraryManager->removePlace($sessionId, $placeId);
-    echo json_encode(['success' => true]);
+    echo json_encode(['success' => true, 'count' => $itineraryManager->countItems($sessionId)]);
 } else {
     echo json_encode(['success' => false]);
 }

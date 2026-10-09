@@ -9,6 +9,9 @@ body {
 .navbar {
     background-color: #2e7d5b;
     padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 .navbar .logo {
     color: #ffffff;
@@ -119,3 +122,59 @@ body {
 .suggestion-item:hover { background: #f4f9f6; }
 .suggestion-item span { color: #777; font-size: 0.85rem; }
 .no-suggestions { padding: 0.5rem 0.75rem; color: #777; font-style: italic; }
+
+.plan-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.place-card { display: flex; flex-direction: column; }
+.place-card-link { text-decoration: none; color: inherit; }
+.plan-checkbox {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: block;
+}
+
+.itinerary-list { list-style: none; padding: 0; }
+.itinerary-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #ffffff;
+    border: 1px solid #dce8e2;
+    border-radius: 8px;
+    padding: 1rem;
+}
+.itinerary-order {
+    background: #2e7d5b;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.itinerary-details { flex: 1; }
+.itinerary-leg {
+    text-align: center;
+    color: #777;
+    font-size: 0.85rem;
+    margin: 0.4rem 0;
+}
+.remove-btn, .clear-btn {
+    background: #c0392b;
+    color: #ffffff;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.clear-btn {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+}

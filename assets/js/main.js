@@ -65,11 +65,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let html = '';
         places.forEach(function (place) {
-            html += '<a href="place.php?id=' + place.place_id + '" class="place-card-link"><div class="place-card">';
+            html += '<div class="place-card">';
+            html += '<a href="place.php?id=' + place.place_id + '" class="place-card-link">';
             html += '<h3>' + escapeHtml(place.name) + '</h3>';
             html += '<p class="category">' + escapeHtml(place.category_name) + '</p>';
             html += '<p class="distance">' + escapeHtml(place.distance_km) + ' km away</p>';
-            html += '</div></a>';
+            html += '</a>';
+            html += '<label class="plan-checkbox"><input type="checkbox" class="itinerary-checkbox" data-place-id="' + place.place_id + '"> Add to plan</label>';
+            html += '</div>';
         });
         placeList.innerHTML = html;
     }
@@ -93,7 +96,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const popupHtml =
                 '<strong>' + escapeHtml(place.name) + '</strong><br>' +
                 escapeHtml(place.category_name) + '<br>' +
-                escapeHtml(place.distance_km) + ' km away';
+                escapeHtml(place.distance_km) + ' km away<br>' +
+                '<label><input type="checkbox" class="itinerary-checkbox" data-place-id="' + place.place_id + '"> Add to plan</label>';
 
             marker.bindPopup(popupHtml);
             markersLayer.addLayer(marker);

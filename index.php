@@ -67,13 +67,17 @@ require 'includes/header.php';
             <p class="no-results">No places found.</p>
         <?php else: ?>
             <?php foreach ($places as $place): ?>
-                <a href="place.php?id=<?php echo $place['place_id']; ?>" class="place-card-link">
-                    <div class="place-card">
+                <div class="place-card">
+                    <a href="place.php?id=<?php echo $place['place_id']; ?>" class="place-card-link">
                         <h3><?php echo htmlspecialchars($place['name']); ?></h3>
                         <p class="category"><?php echo htmlspecialchars($place['category_name']); ?></p>
                         <p class="distance"><?php echo htmlspecialchars($place['distance_km']); ?> km away</p>
-                    </div>
-                </a>
+                    </a>
+                    <label class="plan-checkbox">
+                        <input type="checkbox" class="itinerary-checkbox" data-place-id="<?php echo $place['place_id']; ?>">
+                        Add to plan
+                    </label>
+                </div>
             <?php endforeach; ?>
         <?php endif; ?>
     </div>
