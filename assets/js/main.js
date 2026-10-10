@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let map = null;
     let markersLayer = null;
-    let currentPlaces = [];
 
     checkboxes.forEach(function (checkbox) {
         checkbox.addEventListener('change', updatePlaces);
@@ -33,26 +32,34 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         map.invalidateSize();
-        renderMarkers(currentPlaces);
+        loadMarkers();
     });
 
     function updatePlaces() {
-        const selected = [];
-        checkboxes.forEach(function (checkbox) {
-            if (checkbox.checked) selected.push(checkbox.value);
-        });
-
-        const query = selected.length > 0 ? '?categories=' + selected.join(',') : '';
+        const query = getQuery();
 
         fetch('get_places.php' + query)
             .then(function (response) { return response.json(); })
             .then(function (places) {
-                currentPlaces = places;
                 renderList(places);
                 if (map !== null) {
                     renderMarkers(places);
                 }
             });
+    }
+
+    function getQuery() {
+        const selected = [];
+        checkboxes.forEach(function (checkbox) {
+            if (checkbox.checked) selected.push(checkbox.value);
+        });
+        return selected.length > 0 ? '?categories=' + selected.join(',') : '';
+    }
+
+    function loadMarkers() {
+        fetch('get_places.php' + getQuery())
+            .then(function (response) { return response.json(); })
+            .then(function (places) { renderMarkers(places); });
     }
 
     function renderList(places) {

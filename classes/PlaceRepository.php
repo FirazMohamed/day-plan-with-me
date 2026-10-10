@@ -63,4 +63,54 @@ class PlaceRepository {
         $stmt->execute(['%' . $term . '%']);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getAllForAdmin(): array {
+        $sql = "SELECT p.place_id, p.name, p.distance_km, p.opening_hours, p.status, c.category_name
+                FROM place p
+                JOIN category c ON p.category_id = c.category_id
+                ORDER BY p.place_id ASC";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    public function getByIdForAdmin(int $placeId): ?array {
+        $stmt = $this->pdo->prepare("SELECT * FROM place WHERE place_id = ?");
+        $stmt->execute([$placeId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row === false ? null : $row;
+    }
+
+    
+    public function create(array $data): bool {
+        $sql = "INSERT INTO place (category_id, name, latitude, longitude, distance_km,
+                                   description, opening_hours, travel_tips, status, verified_date)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURDATE())";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            $data['category_id'], $data['name'], $data['latitude'], $data['longitude'],
+            $data['distance_km'], $data['description'], $data['opening_hours'],
+            $data['travel_tips'], $data['status']
+        ]);
+    }
+
+
+    public function update(int $placeId, array $data): bool {
+        $sql = "UPDATE place SET category_id = ?, name = ?, latitude = ?, longitude = ?,
+                                 distance_km = ?, description = ?, opening_hours = ?,
+                                 travel_tips = ?, status = ?, verified_date = CURDATE()
+                WHERE place_id = ?";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            $data['category_id'], $data['name'], $data['latitude'], $data['longitude'],
+            $data['distance_km'], $data['description'], $data['opening_hours'],
+            $data['travel_tips'], $data['status'], $placeId
+        ]);
+    }
+
+    public function delete(int $placeId): bool {
+        $stmt = $this->pdo->prepare("UPDATE place SET status = 'inactive' WHERE place_id = ?");
+        return $stmt->execute([$placeId]);
+    }
 }

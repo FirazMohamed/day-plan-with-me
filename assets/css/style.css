@@ -178,3 +178,17 @@ body {
     margin-top: 1rem;
     padding: 0.6rem 1.2rem;
 }
+
+.admin-box { max-width: 500px; }
+.admin-box label { display: block; margin-top: 0.8rem; font-weight: bold; font-size: 0.9rem; }
+.admin-box input, .admin-box select, .admin-box textarea {
+    width: 100%; padding: 0.5rem; border: 1px solid #dce8e2;
+    border-radius: 6px; font-size: 1rem;
+}
+.admin-box .plan-btn { margin-top: 1.2rem; }
+.error-msg { background: #fdecea; color: #a93226; padding: 0.7rem 1rem; border-radius: 6px; margin: 1rem 0; }
+.success-msg { background: #e3f0ea; color: #1f5a40; padding: 0.7rem 1rem; border-radius: 6px; margin: 1rem 0; }
+.admin-add { display: inline-block; text-decoration: none; margin: 1rem 0; }
+.admin-table { width: 100%; border-collapse: collapse; background: #ffffff; }
+.admin-table th, .admin-table td { padding: 0.6rem; border-bottom: 1px solid #dce8e2; text-align: left; font-size: 0.9rem; }
+.inline-form { display: inline; }
