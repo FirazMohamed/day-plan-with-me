@@ -192,3 +192,6 @@ body {
 .admin-table { width: 100%; border-collapse: collapse; background: #ffffff; }
 .admin-table th, .admin-table td { padding: 0.6rem; border-bottom: 1px solid #dce8e2; text-align: left; font-size: 0.9rem; }
 .inline-form { display: inline; }
+
+.stale-warning { background: #fff4d6; color: #7a5b00; border-left: 4px solid #e0a800; padding: 0.6rem 0.9rem; border-radius: 4px; margin: 0.8rem 0; }
+.stale-flag { color: #a93226; font-weight: bold; font-size: 0.8rem; }

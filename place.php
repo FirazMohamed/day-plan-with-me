@@ -28,6 +28,16 @@ require 'includes/header.php';
 
     <p><strong>Distance:</strong> <?php echo htmlspecialchars($place['distance_km']); ?> km from Negombo</p>
     <p><strong>Opening hours:</strong> <?php echo htmlspecialchars($place['opening_hours'] ?? 'Not specified'); ?></p>
+
+    <?php
+        $verified = $place['verified_date'];
+        $isStale = ($verified === null || strtotime($verified) < strtotime('-6 months'));
+    ?>
+        <p><strong>Last verified:</strong> <?php echo $verified !== null ? htmlspecialchars($verified) : 'Not yet verified'; ?></p>
+    <?php if ($isStale): ?>
+        <p class="stale-warning">Caution: this information has not been checked in the last 6 months. Please confirm opening hours before you travel.</p>
+    <?php endif; ?>
+    
     <p><strong>Description:</strong><br><?php echo nl2br(htmlspecialchars($place['description'])); ?></p>
 
     <?php if (!empty($place['travel_tips'])): ?>

@@ -16,12 +16,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($auth->login($username, $password)) {
+    $result = $auth->login($username, $password);
+
+    if ($result === 'ok') {
         header('Location: dashboard.php');
         exit;
     }
 
-    $error = 'Invalid username or password.';
+    if ($result === 'locked') {
+        $error = 'Too many failed attempts. This account is locked for 15 minutes.';
+    } else {
+        $error = 'Invalid username or password.';
+    }
 }
 
 require '../includes/admin_header.php';

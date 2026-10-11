@@ -42,7 +42,7 @@ class PlaceRepository {
 
     public function getById(int $placeId): ?array {
         $sql = "SELECT p.place_id, p.name, p.latitude, p.longitude, p.distance_km,
-                   p.description, p.opening_hours, p.travel_tips, c.category_name
+                   p.description, p.opening_hours, p.travel_tips, p.verified_date, c.category_name
             FROM place p
             JOIN category c ON p.category_id = c.category_id
             WHERE p.place_id = ? AND p.status = 'active'";
@@ -65,7 +65,7 @@ class PlaceRepository {
     }
 
     public function getAllForAdmin(): array {
-        $sql = "SELECT p.place_id, p.name, p.distance_km, p.opening_hours, p.status, c.category_name
+        $sql = "SELECT p.place_id, p.name, p.distance_km, p.opening_hours, p.verified_date, p.status, c.category_name
                 FROM place p
                 JOIN category c ON p.category_id = c.category_id
                 ORDER BY p.place_id ASC";

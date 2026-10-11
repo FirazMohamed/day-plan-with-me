@@ -27,6 +27,10 @@ CREATE TABLE administrator (
     password_hash  VARCHAR(255) NOT NULL
 );
 
+ALTER TABLE administrator
+    ADD COLUMN failed_attempts INT NOT NULL DEFAULT 0,
+    ADD COLUMN locked_until DATETIME NULL;
+
 CREATE TABLE itinerary_session (
     session_id  VARCHAR(64) PRIMARY KEY,
     created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP

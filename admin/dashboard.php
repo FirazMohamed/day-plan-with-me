@@ -27,15 +27,23 @@ require '../includes/admin_header.php';
     <table class="admin-table">
         <tr>
             <th>#</th><th>Name</th><th>Category</th><th>Distance</th>
-            <th>Opening hours</th><th>Status</th><th>Actions</th>
+            <th>Opening hours</th><th>Last verified</th><th>Status</th><th>Actions</th>
         </tr>
         <?php foreach ($places as $place): ?>
+            <?php
+                $v = $place['verified_date'];
+                $stale = ($v === null || strtotime($v) < strtotime('-6 months'));
+            ?>
             <tr>
                 <td><?php echo $place['place_id']; ?></td>
                 <td><?php echo htmlspecialchars($place['name']); ?></td>
                 <td><?php echo htmlspecialchars($place['category_name']); ?></td>
                 <td><?php echo htmlspecialchars($place['distance_km']); ?> km</td>
                 <td><?php echo htmlspecialchars($place['opening_hours'] ?? ''); ?></td>
+                <td>
+                    <?php echo $v !== null ? htmlspecialchars($v) : 'never'; ?>
+                    <?php if ($stale): ?><span class="stale-flag">needs checking</span><?php endif; ?>
+                </td>
                 <td><?php echo htmlspecialchars($place['status']); ?></td>
                 <td>
                     <a href="place_form.php?id=<?php echo $place['place_id']; ?>">Edit</a>
