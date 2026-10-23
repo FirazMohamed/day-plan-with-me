@@ -26,7 +26,7 @@ require '../includes/admin_header.php';
 
     <table class="admin-table">
         <tr>
-            <th>#</th><th>Name</th><th>Category</th><th>Distance</th>
+            <th>No.</th><th>Name</th><th>Category</th><th>Distance</th>
             <th>Opening hours</th><th>Last verified</th><th>Status</th><th>Actions</th>
         </tr>
         <?php foreach ($places as $place): ?>
