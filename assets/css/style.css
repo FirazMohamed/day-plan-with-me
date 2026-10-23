@@ -4,6 +4,9 @@ body {
     font-family: 'Segoe UI', sans-serif;
     background-color: #f7f1e6;
     color: #12263a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .navbar {
@@ -20,7 +23,7 @@ body {
     text-decoration: none;
 }
 
-.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; flex: 1; }
 
 .place-list {
     display: grid;
@@ -235,4 +238,9 @@ h1, h2, h3, .logo {
     object-fit: cover; 
     border-radius: 6px;
     margin-bottom: 0.6rem;
+}
+
+footer {
+    margin-top: auto;
+    padding: 1rem 0;
 }
