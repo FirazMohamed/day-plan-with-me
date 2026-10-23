@@ -25,6 +25,9 @@ require 'includes/header.php';
 
     <h1><?php echo htmlspecialchars($place['name']); ?></h1>
     <p class="category-badge"><?php echo htmlspecialchars($place['category_name']); ?></p>
+    <img src="assets/images/place-<?php echo $place['place_id']; ?>.jpg"
+     alt="<?php echo htmlspecialchars($place['name']); ?>"
+     class="detail-photo" onerror="this.style.display='none'">
 
     <p><strong>Distance:</strong> <?php echo htmlspecialchars($place['distance_km']); ?> km from Negombo</p>
     <p><strong>Opening hours:</strong> <?php echo htmlspecialchars($place['opening_hours'] ?? 'Not specified'); ?></p>

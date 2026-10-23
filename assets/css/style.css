@@ -204,3 +204,35 @@ h1, h2, h3, .logo {
 .wizard-btn {
     background-color: #f2705a;
 }
+
+.detail-photo {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+.place-card {
+    background: #ffffff;
+    border: 1px solid #e6d9c0;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.place-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.place-photo {
+    width: 100%;
+    height: 170px; 
+    object-fit: cover; 
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+}

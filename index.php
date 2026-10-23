@@ -69,6 +69,9 @@ require 'includes/header.php';
             <?php foreach ($places as $place): ?>
                 <div class="place-card">
                     <a href="place.php?id=<?php echo $place['place_id']; ?>" class="place-card-link">
+                        <img src="assets/images/place-<?php echo $place['place_id']; ?>.jpg"
+                        alt="<?php echo htmlspecialchars($place['name']); ?>"
+                        class="place-photo" loading="lazy" onerror="this.style.display='none'">
                         <h3><?php echo htmlspecialchars($place['name']); ?></h3>
                         <p class="category"><?php echo htmlspecialchars($place['category_name']); ?></p>
                         <p class="distance"><?php echo htmlspecialchars($place['distance_km']); ?> km away</p>

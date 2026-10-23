@@ -71,9 +71,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         let html = '';
-        places.forEach(function (place) {
+            places.forEach(function (place) {
             html += '<div class="place-card">';
             html += '<a href="place.php?id=' + place.place_id + '" class="place-card-link">';
+            
+            html += '<img src="assets/images/place-' + place.place_id + '.jpg" alt="' + escapeHtml(place.name) + '" class="place-photo" loading="lazy" onerror="this.style.display=\'none\'">';
+            
             html += '<h3>' + escapeHtml(place.name) + '</h3>';
             html += '<p class="category">' + escapeHtml(place.category_name) + '</p>';
             html += '<p class="distance">' + escapeHtml(place.distance_km) + ' km away</p>';
@@ -114,6 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
-        return div.innerHTML;
+        return div.innerHTML.replace(/"/g, '&quot;');
     }
 });
